@@ -14,9 +14,69 @@
     - Harmonics above the Nyquist frequency read outside the FFT output at low sample rates.
   - Builds with GCC 13 and newer.
 
+## [may-2024]
+  - Dockerfile added.
+
+## [mar-2022] - Last changes in the original repository (development moved to GitLab)
+  - New read/write lock class, fixes locking problems with the OpenWrt pthreads implementation.
+  - Web interface: shared button components, expand buttons fixed.
+  - Clearing the cyclic histogram also clears the current histogram.
+
+## [jan-2022]
+  - Changes for the Solar device (DeviceV3).
+
+## [nov-2021]
+  - Cyclic histogram and jolt open a database connection when needed instead of keeping one open.
+
+## [oct-2021]
+  - Bugs in event list export and event samples fixed.
+  - getUsers, getTariffs and getDevices return a header row and one row per item, like the other functions.
+
+## [sep-2021]
+  - Reconfiguring a device works again (its analyzer could not be removed); getSeriesNow has a timeout so threads stop cleanly.
+  - Cyclic histogram is saved with events again, only after the event starts.
+
+## [aug-2021]
+  - Cyclic histogram: configuration options, voltage and current histograms, filtering on nominal voltage and ideal waveform, buttons to clear and download the data, less network traffic, stack overflow with large histograms fixed.
+  - Unused, deprecated and test hardware devices removed.
+  - Build version tagged with build date and branch.
+
+## [jul-2021]
+  - Cyclic histogram and jolt (voltage dV/dt) analysis added, backend and web interface.
+  - Bluetooth setup wizard: configure openZmeter over Bluetooth without logging in.
+  - Wifi settings dialog improved; updates are checked every 15 minutes.
+
+## [jun-2021]
+  - 2PHASE and 2PHASE+N analyzers.
+  - New DC, low pass and band pass filter classes; better band pass for zero crossing detection, optional low pass in DeviceV2.
+  - ESP_2.0TD (Maximeter) tariff templates, cost view bugs fixed.
+  - Table pager and export bugs fixed, export dialog with pagination.
+  - Changes in event timeouts and database vacuum control.
+
+## [may-2021]
+  - Solar device (DeviceV3): firmware, capture driver and settings dialog.
+  - Wave stream works again (local analyzers), real time priorities fixed, less blocking in the analyzer.
+
+## [apr-2021]
+  - Maintenance: data export as JSON or CBOR, 200 ms aggregation in exports.
+  - getSeriesNow API; a task pool replaces the threads that waited for work.
+  - Error messages, session expiry and the no network dialog shown as toast messages.
+  - Heatmap and Distribution views reload when another analyzer is selected.
+  - Remote sync saves events and alarms; getSeriesNow and getStatus wait for cached data of remote analyzers.
+
+## [mar-2021]
+  - CBOR: all API calls accept and return JSON or CBOR; the web interface and remote sync use CBOR (about half the transfer size).
+  - API documentation: each function registers its own description; swagger-ui replaced with RapiDoc (about 500 kB smaller).
+  - Remote sync: setSeries API, also used to restore backups from the web interface.
+  - Analyzer list, events and alarms update in real time, with icons for the analyzer state.
+  - Wifi and VPN dialogs show connection messages; system log in Help/System.
+
 ## [feb-2021]
   - Fix in events detection and recording
   - Remote sync works
+  - Device and analyzer model replaced; real time priorities for all threads; reconfiguring an analyzer only restarts the affected parts.
+  - Delete entire events or only their samples, delete alarms; 2021 tariffs.
+  - Permissions model and VPN configuration dialog; EN50160 and ITIC view issues solved.
 
 ## [sep-2020]
   - Lots of internal changes to reduce memory and CPU usage.
