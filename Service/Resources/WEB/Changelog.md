@@ -1,6 +1,9 @@
 ## [dec-2026] - Fork: fixes
   - EN50160 view works again: it crashed while grouping data per week, so the page stayed empty. Chart colors, the unbalance panel on three phase analyzers and the week selection (reset every few seconds) are fixed too.
   - API view no longer shows an internal error: descriptions were missing for the cyclic histogram and jolt functions. A missing or invalid description is now skipped and logged instead of breaking the whole page.
+  - Help pages (changelog, license) and the web interface itself are no longer served from a stale browser cache after an update.
+  - Phasors (three phase panel), unbalance graph, power sum in the waveform and energy counter totals work again: the number of voltage channels was no longer set.
+  - EN50160 event counters follow EN 50160:2010: dips (5% to 90%) and swells (above 110%) up to 1 minute, interruptions below 5% on all phases (short up to 3 minutes, long above). Rapid voltage changes are no longer counted as dips.
 
 ## [nov-2026] - Fork: Fluvius S1 port support
   - New S1 device: reads the RS-422 S1 port of Fluvius digital meters (e-MUCS H) through a USB serial adapter, single phase and three phase, with a settings dialog in the web interface.
