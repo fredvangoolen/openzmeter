@@ -199,7 +199,9 @@ void HTTPServer::HandleGet(const Request &request, Response &response) {
   LogFile::Debug("HTTP GET '%s'", URL.c_str());
   const char *Tmp = (const char*)ResourceFile::GetFile(string("WEB/") + URL, &Size);
   if(Size != 0) {
-    response.set_header("Cache-Control", "public, max-age=604800, immutable");
+    // Only versioned URLs (openZmeter.js?v=<build>) change name with every build; other files (Changelog.md,
+    // License.md, images) keep their URL, so the browser has to check them again or it shows an old copy.
+    response.set_header("Cache-Control", request.has_param("v") ? "public, max-age=604800, immutable" : "no-cache");
     response.set_header("X-Uncompressed-Length", to_string(Size));
     auto Func = [Tmp, Size](uint64_t offset, DataSink &sink) -> bool {
       size_t      Pending = Size;

@@ -14,7 +14,7 @@
      return { ShowSpinner: true, Content: ''};
    },
    mounted: function() {
-     this.$http.get('License.md').then(
+     this.$http.get('License.md?v=' + window.BuildVersion).then(
        (result) => {
          this.Content = marked(result.data, { sanitize: true });
          this.ShowSpinner = false;

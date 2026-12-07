@@ -92,7 +92,8 @@
     <script>
       if({{ LOCAL_CONNECTION }} == true) window.LocalConnection = true;
       var req  = new XMLHttpRequest();
-      var path = 'openZmeter.js?v={{ VERSION }}';
+      window.BuildVersion = '{{ VERSION }}';   // also used to request Changelog.md/License.md per build
+      var path = 'openZmeter.js?v=' + window.BuildVersion;
       req.onprogress= function(evt) {
         var content_length = req.getResponseHeader("X-Uncompressed-Length");
         document.getElementById('Progress').setAttribute("style","width:" + Math.round((evt.loaded / content_length) * 100.0) + '%');
