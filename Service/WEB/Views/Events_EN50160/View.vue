@@ -81,23 +81,16 @@
         var DurationCol   = this.TransferEvents.Data.Headers.indexOf('Duration');
         var SampleRateCol = this.TransferEvents.Data.Headers.indexOf('SampleRate');
         var PeakCol       = this.TransferEvents.Data.Headers.indexOf('Peak');
+        var TypeCol       = this.TransferEvents.Data.Headers.indexOf('Type');
         for(var i = 0; i < this.TransferEvents.Data.Rows.length; i++) {
-          var Week = 'Week ' + moment(this.TransferEvents.Data.Rows[i][TimeCol]).tz(this.analyzer.TimeZone).isoWeek();
-          if(Weeks[Week] == null) Weeks[Week] = this.InitWeek(this.TransferEvents.Data.Rows[i][TimeCol]);
-          var Duration = this.TransferEvents.Data.Rows[i][DurationCol] / this.TransferEvents.Data.Rows[i][SampleRateCol];
-          var Percent = this.MaxDiff(this.TransferEvents.Data.Rows[i][PeakCol]);
-          if((Duration < 60.0) && ((Percent > -15.0) && (Percent < 10.0))) {
-            Weeks[Week].Dip = Weeks[Week].Dip + 1;
-            Weeks['All year'].Dip = Weeks['All year'].Dip + 1;
-          }
-          if((Duration < 180.0) && (Percent < -99.0)) {
-            Weeks[Week].Short = Weeks[Week].Short + 1;
-            Weeks['All year'].Short = Weeks['All year'].Short + 1;
-          }
-          if((Duration > 180) && (Percent < -99.0)) {
-            Weeks[Week].Long = Weeks[Week].Long + 1;
-            Weeks['All year'].Long = Weeks['All year'].Long + 1;
-          }
+          var Row = this.TransferEvents.Data.Rows[i];
+          if(Row[TypeCol] == 'RVC') continue;                     //Rapid voltage changes are not dips, swells or interruptions
+          var Week = 'Week ' + moment(Row[TimeCol]).tz(this.analyzer.TimeZone).isoWeek();
+          if(Weeks[Week] == null) Weeks[Week] = this.InitWeek(Row[TimeCol]);
+          var Kind = this.Classify(Row[DurationCol] / Row[SampleRateCol], Row[PeakCol]);
+          if(Kind == null) continue;
+          Weeks[Week][Kind] = Weeks[Week][Kind] + 1;
+          Weeks['All year'][Kind] = Weeks['All year'][Kind] + 1;
         }
         TimeCol = this.TransferSeries.Data.Headers.indexOf('Time');
         var FrequencyCol = this.TransferSeries.Data.Headers.indexOf('Frequency_Stats');
@@ -197,12 +190,20 @@
         Week.Long             = 0;
         return Week;
       },
-      MaxDiff: function(a) {
-        var Max = a[0] - this.analyzer.NominalVoltage;
-        for(var n = 1; n < a.length; n++) {
-          if(Math.abs(a[n] - this.analyzer.NominalVoltage) > Math.abs(Max)) Max = a[n] - this.analyzer.NominalVoltage;
-        }
-        return (Max * 100.0) / this.analyzer.NominalVoltage;
+      // EN 50160:2010, with the extreme half cycle RMS voltage of each phase during the event (Peak, in V):
+      //  - supply interruption: below 5% of nominal on all phases; short up to 3 min, long above 3 min
+      //  - voltage dip: lowest phase between 5% and 90% of nominal, 10 ms to 1 min
+      //  - voltage swell: highest phase above 110% of nominal, up to 1 min
+      // Longer dips and swells are voltage variations, covered by the 10 minute statistics, not counted here.
+      Classify: function(duration, peak) {
+        var Peaks = Array.isArray(peak) ? peak : [peak];
+        var Low   = Math.min.apply(null, Peaks) * 100.0 / this.analyzer.NominalVoltage;
+        var High  = Math.max.apply(null, Peaks) * 100.0 / this.analyzer.NominalVoltage;
+        if(isNaN(duration) || isNaN(Low) || isNaN(High)) return null;
+        if(High < 5.0) return (duration <= 180.0) ? 'Short' : 'Long';
+        if(duration > 60.0) return null;
+        if((Low < 90.0) || (High > 110.0)) return 'Dip';    //Dips and swells share one counter
+        return null;
       },
 //      WeekChange: function(week) {
 //        this.$refs.frequency.SetData(this.Weeks[week], this.Frequencies);

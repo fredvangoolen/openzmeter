@@ -57,7 +57,7 @@
     methods: {
       SetAnalyzer: function(analyzer) {
         if(analyzer != null) {
-//          analyzer.VoltageChannels = analyzer.PhaseNames.length;
+          analyzer.VoltageChannels = analyzer.PhaseNames.length;   //Used by Phasors, Parameters, Waveform and Energy counters
 //          analyzer.CurrentChannels = analyzer.VoltageChannels + ((analyzer.NeutralName != null) ? 1 : 0);
 //          analyzer.PhaseColors = ['#d9534f', '#5cb85c', '#318ce7'].slice(0, analyzer.VoltageChannels);
 //          analyzer.NeutralColor = (analyzer.NeutralName != null) ? '#333333' : null;
