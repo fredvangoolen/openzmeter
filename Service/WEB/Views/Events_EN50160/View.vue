@@ -18,16 +18,16 @@
       </div>
     </z-row>
     <z-row v-if="Ready">
-      <div :class="[(analyzer.VoltageChannels==1) ? 'col-lg-4' : 'col-lg-6', 'col-md-12']">
+      <div :class="[(analyzer.PhaseNames.length==1) ? 'col-lg-4' : 'col-lg-6', 'col-md-12']">
         <frequency :data="Weeks[Index]" :analyzer="analyzer" :ranges="Frequencies"></frequency>
       </div>
-      <div :class="[(analyzer.VoltageChannels==1) ? 'col-lg-4' : 'col-lg-6', 'col-md-12']">
+      <div :class="[(analyzer.PhaseNames.length==1) ? 'col-lg-4' : 'col-lg-6', 'col-md-12']">
         <voltage :data="Weeks[Index]" :analyzer="analyzer" :ranges="Voltages"></voltage>
       </div>
-      <div :class="[(analyzer.VoltageChannels==1) ? 'col-lg-4' : 'col-lg-6', 'col-md-12']">
+      <div :class="[(analyzer.PhaseNames.length==1) ? 'col-lg-4' : 'col-lg-6', 'col-md-12']">
         <thd :data="Weeks[Index]" :analyzer="analyzer" :ranges="THDs"></thd>
       </div>
-      <div v-if="analyzer.VoltageChannels>1" class="col-lg-6 col-md-12">
+      <div v-if="analyzer.PhaseNames.length>1" class="col-lg-6 col-md-12">
         <unbalance :data="Weeks[Index]" :analyzer="analyzer" :ranges="Unbalances"></unbalance>
       </div>
     </z-row>
@@ -49,32 +49,35 @@
   export default {
     props: { analyzer: Object },
     data: function() {
-      return { Ready: false, Year: null, Index: 'All year', TransferEvents: this.EventsTransfer(), TransferSeries: this.SeriesTransfer(['Frequency_Stats', 'Voltage_Stats', 'Voltage_THD_Stats', 'Voltage_Harmonics_Stats', 'Unbalance_Stats']),
-               Frequencies: [ -Math.INFINITY, -5, -4, -3, -2, -1, -0.9, -0.8, -0.7, -0.6, -0.5, -0.45, -0.40, -0.35, -0.30, -0.25, -0.20, -0.15, -0.10, -0.05, 0.00, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 2, 3, 4, 5, Math.INFINITY ],
-               Voltages: [-Math.INFINITY, -20, -15, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, Math.INFINITY],
-               THDs: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 11, 12, 13, 14, 15, Math.INFINITY],
-               Unbalances: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.25, 2.50, 2.75, 3.0, 3.25, 3.50, 3.75, 4.0, 4.5, 5.0, Math.INFINITY]
+      return { Year: null, Index: 'All year', TransferEvents: this.EventsTransfer(), TransferSeries: this.SeriesTransfer(['Frequency_Stats', 'Voltage_Stats', 'Voltage_THD_Stats', 'Voltage_Harmonics_Stats', 'Unbalance_Stats']),
+               Frequencies: [ -Infinity, -5, -4, -3, -2, -1, -0.9, -0.8, -0.7, -0.6, -0.5, -0.45, -0.40, -0.35, -0.30, -0.25, -0.20, -0.15, -0.10, -0.05, 0.00, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 2, 3, 4, 5, Infinity ],
+               Voltages: [-Infinity, -20, -15, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, Infinity],
+               THDs: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10, 11, 12, 13, 14, 15, Infinity],
+               Unbalances: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.25, 2.50, 2.75, 3.0, 3.25, 3.50, 3.75, 4.0, 4.5, 5.0, Infinity]
       };
     },
     watch: {
       analyzer: function() {
-        this.Ready = false;
         this.TransferEvents.Update(this.analyzer, ((this.analyzer == null) || (this.Year == null)) ? [0, 0] : [moment().tz(this.analyzer.TimeZone).year(this.Year).startOf('year').valueOf(), moment().tz(this.analyzer.TimeZone).year(this.Year).endOf('year').valueOf()]);
         this.TransferSeries.Update(this.analyzer, '1H', ((this.analyzer == null) || (this.Year == null)) ? [0, 0] : [moment().tz(this.analyzer.TimeZone).year(this.Year).startOf('year').valueOf(), moment().tz(this.analyzer.TimeZone).year(this.Year).endOf('year').valueOf()]);
       },
       Year: function(val) {
-        this.Ready = false;
         this.TransferEvents.Update(this.analyzer, (this.analyzer == null) ? [0, 0] : [moment().tz(this.analyzer.TimeZone).year(val).startOf('year').valueOf(), moment().tz(this.analyzer.TimeZone).year(val).endOf('year').valueOf()]);
         this.TransferSeries.Update(this.analyzer, '1H', (this.analyzer == null) ? [0, 0] : [moment().tz(this.analyzer.TimeZone).year(val).startOf('year').valueOf(), moment().tz(this.analyzer.TimeZone).year(val).endOf('year').valueOf()]);
+      },
+      Weeks: function(val) {
+        if(val[this.Index] == null) this.Index = 'All year';
       }
     },
     computed: {
+      Ready: function() {
+        return (this.TransferEvents.Data != null) && (this.TransferSeries.Data != null);
+      },
       Weeks: function() {
-        this.Index = 'All year';
         var Weeks = {};
         Weeks['All year'] = this.InitWeek(0);
         if((this.TransferEvents.Data == null) || (this.TransferSeries.Data == null)) return Weeks;
-        var TimeCol       = this.TransferEvents.Data.Headers.indexOf('Time');
+        var TimeCol       = this.TransferEvents.Data.Headers.indexOf('StartTime');
         var DurationCol   = this.TransferEvents.Data.Headers.indexOf('Duration');
         var SampleRateCol = this.TransferEvents.Data.Headers.indexOf('SampleRate');
         var PeakCol       = this.TransferEvents.Data.Headers.indexOf('Peak');
@@ -99,8 +102,8 @@
         TimeCol = this.TransferSeries.Data.Headers.indexOf('Time');
         var FrequencyCol = this.TransferSeries.Data.Headers.indexOf('Frequency_Stats');
         var VoltageCol = this.TransferSeries.Data.Headers.indexOf('Voltage_Stats');
-        var THDCol = this.TransferSeries.Data.Headers.indexOf('THD_Stats');
-        var HarmonicsCol = this.TransferSeries.Data.Headers.indexOf('Harmonics_Stats');
+        var THDCol = this.TransferSeries.Data.Headers.indexOf('Voltage_THD_Stats');
+        var HarmonicsCol = this.TransferSeries.Data.Headers.indexOf('Voltage_Harmonics_Stats');
         var UnbalanceCol = this.TransferSeries.Data.Headers.indexOf('Unbalance_Stats');
         for(var i = 0; i < this.TransferSeries.Data.Rows.length; i++) {
           var Week = 'Week ' + moment(this.TransferSeries.Data.Rows[i][TimeCol]).tz(this.analyzer.TimeZone).isoWeek();
@@ -154,11 +157,10 @@
           if((Weeks[Week].FrequencySamples == 0) || (Weeks[Week].VoltageSamples == 0) || (Weeks[Week].THDSamples == 0) || (Weeks[Week].HarmonicsSamples == 0)) continue;
           var InRange = (((Weeks[Week].FrequencyIN / Weeks[Week].FrequencySamples) * 100.0 >= 99.5) &&
                          ((Weeks[Week].VoltageIN / Weeks[Week].VoltageSamples) * 100.0 >= 95.0) &&
-                         ((Weeks[Week].THDIN / Weeks[Week].VoltageSamples) * 100.0 >= 100.0) &&
+                         ((Weeks[Week].THDIN / Weeks[Week].THDSamples) * 100.0 >= 100.0) &&
                          ((Weeks[Week].HarmonicsIN / Weeks[Week].HarmonicsSamples) * 100.0 >= 95.0));
           Weeks[Week].Warning = !InRange;
         }
-        this.Ready = true;
         return Weeks;
       }
     },

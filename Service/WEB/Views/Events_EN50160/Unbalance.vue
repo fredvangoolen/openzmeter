@@ -23,7 +23,7 @@
 <script>
   import Graph from 'Components/Graph.vue';
   export default {
-    props: { data: Array, analyzer: Object, ranges: Array },
+    props: { data: Object, analyzer: Object, ranges: Array },
     data: function() {
       return { };
     },
@@ -34,7 +34,7 @@
         Opt.labels = ["Variation", "Time"];
         Opt.stepPlot = true;
         Opt.plotter = Graph.Plotters.MultiBar;
-        Opt.colors = [this.analyzer.Color.Voltage];
+        Opt.colors = [this.analyzer.SerieColor('Voltage')];
         Opt.interactionModel = { };
         Opt.showRangeSelector = false;
         Opt.gridLineColor = "#DDD";

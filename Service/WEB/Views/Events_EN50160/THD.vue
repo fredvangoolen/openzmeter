@@ -34,7 +34,7 @@
         Opt.labels = ["Distorsion", "Time"];
         Opt.stepPlot = true;
         Opt.plotter = Graph.Plotters.MultiBar;
-        Opt.colors = [this.analyzer.Color.Reactive_Power];
+        Opt.colors = [this.analyzer.SerieColor('Reactive_Power')];
         Opt.interactionModel = { };
         Opt.showRangeSelector = false;
         Opt.gridLineColor = "#DDD";

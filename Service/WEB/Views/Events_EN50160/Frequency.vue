@@ -34,7 +34,7 @@
         Opt.labels = ["Variation", "Time"];
         Opt.stepPlot = true;
         Opt.plotter = Graph.Plotters.MultiBar;
-        Opt.colors = [this.analyzer.Color.Frequency];
+        Opt.colors = [this.analyzer.SerieColor('Frequency')];
         Opt.interactionModel = { };
         Opt.showRangeSelector = false;
         Opt.gridLineColor = "#DDD";
