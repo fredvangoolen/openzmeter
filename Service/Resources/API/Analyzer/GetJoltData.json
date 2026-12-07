@@ -1,0 +1,59 @@
+{
+  "paths": {
+    "/getJoltData": {
+      "post": {
+        "summary": "Get jolt statistics (voltage dV/dt: points, min, avg, max per phase) stored between StartTime and EndTime",
+        "tags": [
+          "Analyzers"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "Analyzer": "VIRTUAL_3PN",
+                  "StartTime": 1600000000000,
+                  "EndTime": 1600003600000
+                },
+                "properties": {
+                  "Analyzer": {
+                    "type": "string"
+                  },
+                  "StartTime": {
+                    "type": "number"
+                  },
+                  "EndTime": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "Analyzer",
+                  "StartTime",
+                  "EndTime"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/200Response"
+          },
+          "400": {
+            "$ref": "#/components/responses/400Response"
+          },
+          "401": {
+            "$ref": "#/components/responses/401Response"
+          },
+          "403": {
+            "$ref": "#/components/responses/401Response"
+          },
+          "500": {
+            "$ref": "#/components/responses/500Response"
+          }
+        }
+      }
+    }
+  }
+}

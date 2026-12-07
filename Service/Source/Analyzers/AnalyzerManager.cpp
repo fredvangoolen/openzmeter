@@ -30,8 +30,8 @@ AnalyzerManager::AnalyzerManager() {
   HTTPServer::RegisterCallback("getStatus",       GetStatusCallback,      "API/Analyzer/GetStatus.json");
   HTTPServer::RegisterCallback("getSeries",       GetSeriesCallback,      "API/Analyzer/GetSeries.json");
   HTTPServer::RegisterCallback("getSeriesNow",    GetSeriesNowCallback,   "API/Analyzer/GetSeriesNow.json");
-  HTTPServer::RegisterCallback("getCyclicHistogramConfig", GetCyclicHistogramConfigCallback, "API/Analyzer/GetCyclicHistogramData.json");
-  HTTPServer::RegisterCallback("setCyclicHistogramConfig", SetCyclicHistogramConfigCallback, "API/Analyzer/SetCyclicHistogramData.json");
+  HTTPServer::RegisterCallback("getCyclicHistogramConfig", GetCyclicHistogramConfigCallback, "API/Analyzer/GetCyclicHistogramConfig.json");
+  HTTPServer::RegisterCallback("setCyclicHistogramConfig", SetCyclicHistogramConfigCallback, "API/Analyzer/SetCyclicHistogramConfig.json");
   HTTPServer::RegisterCallback("getCyclicHistogramData", GetCyclicHistogramDataCallback, "API/Analyzer/GetCyclicHistogramData.json");
   HTTPServer::RegisterCallback("clearCyclicHistogramData", ClearCyclicHistogramDataCallback, "API/Analyzer/ClearCyclicHistogramData.json");
   HTTPServer::RegisterCallback("getJoltData",     GetJoltDataCallback,    "API/Analyzer/GetJoltData.json");
@@ -62,7 +62,10 @@ AnalyzerManager::~AnalyzerManager() {
   HTTPServer::UnregisterCallback("getStatus");
   HTTPServer::UnregisterCallback("getSeries");
   HTTPServer::UnregisterCallback("getSeriesNow");
-  HTTPServer::UnregisterCallback("getCyclicHistogram");
+  HTTPServer::UnregisterCallback("getCyclicHistogramConfig");
+  HTTPServer::UnregisterCallback("setCyclicHistogramConfig");
+  HTTPServer::UnregisterCallback("getCyclicHistogramData");
+  HTTPServer::UnregisterCallback("clearCyclicHistogramData");
   HTTPServer::UnregisterCallback("getJoltData");
   HTTPServer::UnregisterCallback("getCosts");
   HTTPServer::UnregisterCallback("getBills");

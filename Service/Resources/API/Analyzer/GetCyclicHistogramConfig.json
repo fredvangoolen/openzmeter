@@ -1,0 +1,49 @@
+{
+  "paths": {
+    "/getCyclicHistogramConfig": {
+      "post": {
+        "summary": "Get the cyclic histogram configuration of a software analyzer",
+        "tags": [
+          "Analyzers"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "Analyzer": "VIRTUAL_3PN"
+                },
+                "properties": {
+                  "Analyzer": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "Analyzer"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/200Response"
+          },
+          "400": {
+            "$ref": "#/components/responses/400Response"
+          },
+          "401": {
+            "$ref": "#/components/responses/401Response"
+          },
+          "403": {
+            "$ref": "#/components/responses/401Response"
+          },
+          "500": {
+            "$ref": "#/components/responses/500Response"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "paths": {
+    "/getCyclicHistogramData": {
+      "post": {
+        "summary": "Get cyclic histogram data\nWithout 'ID' the current (in memory) histogram is returned for the given 'Mode'; with 'ID' the histogram stored for the event with that start time",
+        "tags": [
+          "Analyzers"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "Analyzer": "VIRTUAL_3PN",
+                  "Mode": "voltage"
+                },
+                "properties": {
+                  "Analyzer": {
+                    "type": "string"
+                  },
+                  "ID": {
+                    "type": "string",
+                    "description": "Start time of an event (ms since epoch, as string)"
+                  },
+                  "Mode": {
+                    "type": "string",
+                    "enum": [
+                      "voltage",
+                      "current"
+                    ]
+                  }
+                },
+                "required": [
+                  "Analyzer"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/200Response"
+          },
+          "400": {
+            "$ref": "#/components/responses/400Response"
+          },
+          "401": {
+            "$ref": "#/components/responses/401Response"
+          },
+          "403": {
+            "$ref": "#/components/responses/401Response"
+          },
+          "500": {
+            "$ref": "#/components/responses/500Response"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "paths": {
+    "/setCyclicHistogramConfig": {
+      "post": {
+        "summary": "Set the cyclic histogram configuration of a software analyzer\nMissing or invalid fields fall back to their defaults",
+        "tags": [
+          "Analyzers"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "example": {
+                  "Analyzer": "VIRTUAL_3PN",
+                  "Enabled": true,
+                  "VoltageFilterMode": 0,
+                  "CurrentFilterMode": 0,
+                  "VoltageMaxAmplitude": 204,
+                  "CurrentMaxAmplitude": 34,
+                  "VoltageBinCount": 512,
+                  "CurrentBinCount": 512
+                },
+                "properties": {
+                  "Analyzer": {
+                    "type": "string"
+                  },
+                  "Enabled": {
+                    "type": "boolean"
+                  },
+                  "VoltageFilterMode": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "CurrentFilterMode": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "VoltageMaxAmplitude": {
+                    "type": "number"
+                  },
+                  "CurrentMaxAmplitude": {
+                    "type": "number"
+                  },
+                  "VoltageBinCount": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "CurrentBinCount": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "Analyzer"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/200Response"
+          },
+          "400": {
+            "$ref": "#/components/responses/400Response"
+          },
+          "401": {
+            "$ref": "#/components/responses/401Response"
+          },
+          "403": {
+            "$ref": "#/components/responses/401Response"
+          },
+          "500": {
+            "$ref": "#/components/responses/500Response"
+          }
+        }
+      }
+    }
+  }
+}

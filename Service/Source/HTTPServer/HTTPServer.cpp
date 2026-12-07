@@ -156,10 +156,15 @@ void HTTPServer::GetAPICallback(HTTPRequest &req) {
   Result["servers"].push_back({{ "url", pRelativePath }});
   Result["info"]["version"] = __BUILD_DATE__;
   pLock.ReadLock();
+  auto Merge = [&Result](const string &file) {
+    json Part = json::parse(ResourceFile::GetFile(file), nullptr, false);
+    if(Part.is_object()) return Result.merge_patch(Part);
+    LogFile::Warning("API description '%s' is missing or invalid, skipped", file.c_str());
+  };
   for(auto &Callback : pCallbacks) {
-    if(Callback.second.APIFile.empty() == false) Result.merge_patch(json::parse(ResourceFile::GetFile(Callback.second.APIFile)));
+    if(Callback.second.APIFile.empty() == false) Merge(Callback.second.APIFile);
   }
-  for(auto &Component : pComponents) Result.merge_patch(json::parse(ResourceFile::GetFile(Component.second)));
+  for(auto &Component : pComponents) Merge(Component.second);
   pLock.Unlock();
   req.Success(Result);
 }
